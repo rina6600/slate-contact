@@ -1,0 +1,17 @@
+/* App.css */
+/* Vite初期テンプレート由来のスタイルはすべて外し、
+   このファイルはアプリ全体の最小限の土台だけにします。 */
+
+.app {
+  width: 100%;
+  min-height: 100svh;
+}
+
+main {
+  display: block;
+  width: 100%;
+}
+
+section {
+  position: relative;
+}

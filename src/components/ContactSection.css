@@ -1,0 +1,559 @@
+/* src/components/ContactSection.css */
+/* Contactセクション全体。Aboutとトーンを揃えつつ、問い合わせ導線を目立たせる */
+.contactSection {
+    position: relative;
+    padding: 112px 0 124px;
+    background:
+        linear-gradient(180deg, #f8fbff 0%, #f8fafc 54%, #f7fbff 100%);
+    overflow: clip;
+    isolation: isolate;
+}
+
+/* 背景装飾用レイヤー */
+.contactSection__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 左: 説明 / 右: フォーム の2カラムレイアウト */
+.contactSection__inner {
+    position: relative;
+    z-index: 1;
+    width: min(calc(100% - (var(--site-gutter) * 2)), var(--site-max-width));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+    gap: 56px;
+    align-items: start;
+}
+
+/* 左側説明エリア */
+.contactSection__info {
+    max-width: 560px;
+}
+
+/* 小見出しラベル */
+.contactSection__label {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 10px;
+    color: var(--color-accent-soft);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+/* ラベル下のアクセント線 */
+.contactSection__label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 42px;
+    height: 2px;
+    background: var(--color-accent-soft);
+    border-radius: 999px;
+}
+
+/* メイン見出し */
+.contactSection__title {
+    margin: 28px 0 0;
+    max-width: 12em;
+    color: var(--color-text-dark);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1.38;
+    letter-spacing: 0.01em;
+}
+
+/* 見出し下の説明文 */
+.contactSection__lead {
+    margin: 24px 0 0;
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.01em;
+}
+
+/* 返信目安などの補足エリア。上下に細線を入れて区切る */
+.contactSection__notes {
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+/* 補足文の1行 */
+.contactSection__note {
+    color: #0f172a;
+    font-size: 0.96rem;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.01em;
+}
+
+/* 補足文どうしの間隔 */
+.contactSection__note+.contactSection__note {
+    margin-top: 8px;
+}
+
+/* 強調したい語句だけ青にする */
+.contactSection__note span {
+    color: #1799c4;
+    font-weight: 500;
+}
+
+/* よくある相談エリア */
+.contactTopics {
+    margin-top: 44px;
+}
+
+/* よくある相談の小見出し */
+.contactTopics__title {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding-right: 88px;
+    color: var(--color-accent-soft);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* 見出し右側の細線 */
+.contactTopics__title::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 72px;
+    height: 1px;
+    background: rgba(23, 153, 196, 0.35);
+    transform: translateY(-50%);
+}
+
+/* 相談項目一覧 */
+.contactTopics__list {
+    margin: 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 相談リンク。ホバーで少し右に動かす */
+.contactTopics__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    transition:
+        color var(--transition-base),
+        transform var(--transition-base),
+        opacity var(--transition-base);
+}
+
+.contactTopics__link:hover {
+    color: var(--color-accent-soft);
+    transform: translateX(4px);
+}
+
+/* 箇条書きの点 */
+.contactTopics__bullet {
+    color: var(--color-accent-soft);
+    line-height: 1;
+}
+
+/* フォームカード本体 */
+.contactFormCard {
+    border: 1px solid rgba(0, 128, 255, 0.08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    padding: 34px 28px 28px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+/* フォームカード見出し */
+.contactFormCard__title {
+    margin: 0 0 22px;
+    color: var(--color-text-dark);
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+/* フォーム全体 */
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 入力項目1セット */
+.contactForm__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ラベル */
+.contactForm__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-dark);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* 必須/任意バッジ共通 */
+.contactForm__required,
+.contactForm__optional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* 必須バッジ */
+.contactForm__required {
+    background: rgba(0, 128, 255, 0.12);
+    color: var(--color-accent);
+}
+
+/* 任意バッジ */
+.contactForm__optional {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--color-text-muted);
+}
+
+/* input / textarea 共通 */
+.contactForm__input,
+.contactForm__textarea {
+    width: 100%;
+    border: 1px solid rgba(0, 128, 255, 0.18);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--color-text-dark);
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    outline: none;
+    transition:
+        border-color var(--transition-base),
+        box-shadow var(--transition-base),
+        background-color var(--transition-base);
+}
+
+/* プレースホルダー */
+.contactForm__input::placeholder,
+.contactForm__textarea::placeholder {
+    color: rgba(100, 116, 139, 0.72);
+}
+
+/* フォーカス時の見た目 */
+.contactForm__input:focus,
+.contactForm__textarea:focus {
+    border-color: rgba(23, 153, 196, 0.72);
+    box-shadow: 0 0 0 4px rgba(23, 153, 196, 0.12);
+}
+
+/* お問い合わせ内容欄 */
+.contactForm__textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* 送信ボタン。通常時は白背景×青枠 */
+.contactForm__submit {
+    margin-top: 8px;
+    width: 100%;
+    min-height: 50px;
+    border: 2px solid #1799c4;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1799c4;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition:
+        background-color var(--transition-base),
+        color var(--transition-base),
+        border-color var(--transition-base),
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+/* ホバー時は青で塗りつぶして強調 */
+.contactForm__submit:hover {
+    background: #1799c4;
+    color: #ffffff;
+    border-color: #1799c4;
+    box-shadow: 0 10px 20px rgba(23, 153, 196, 0.18);
+    transform: translateY(-1px);
+}
+
+/* キーボード操作時のフォーカス表示 */
+.contactForm__submit:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 4px rgba(23, 153, 196, 0.14),
+        0 10px 20px rgba(23, 153, 196, 0.18);
+}
+
+/* 送信中などで無効化したときの見た目 */
+.contactForm__submit:disabled {
+    background: rgba(23, 153, 196, 0.2);
+    border-color: rgba(23, 153, 196, 0.2);
+    color: #ffffff;
+    cursor: not-allowed;
+    opacity: 0.9;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 成功/失敗メッセージ共通 */
+.contactForm__status {
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+/* 送信成功 */
+.contactForm__status--success {
+    border: 1px solid rgba(23, 153, 196, 0.2);
+    background: rgba(23, 153, 196, 0.08);
+    color: #0f172a;
+}
+
+/* 送信失敗 */
+.contactForm__status--error {
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.08);
+    color: #9f1d1d;
+}
+
+/* 背景のぼかし光 */
+.contactSection__glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(24px);
+}
+
+/* 左上の光 */
+.contactSection__glow--1 {
+    top: 48px;
+    left: -40px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle,
+            rgba(23, 153, 196, 0.12) 0%,
+            rgba(23, 153, 196, 0) 72%);
+}
+
+/* 右下の光 */
+.contactSection__glow--2 {
+    right: -20px;
+    bottom: 20px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle,
+            rgba(23, 153, 196, 0.12) 0%,
+            rgba(23, 153, 196, 0) 72%);
+}
+
+/* 背景の円弧装飾 */
+.contactSection__arc {
+    position: absolute;
+    border: 1px solid rgba(23, 153, 196, 0.12);
+    border-radius: 50%;
+}
+
+/* 左上側の円弧 */
+.contactSection__arc--1 {
+    top: -100px;
+    left: -160px;
+    width: 420px;
+    height: 620px;
+    transform: rotate(16deg);
+}
+
+/* 右下側の円弧 */
+.contactSection__arc--2 {
+    right: -120px;
+    bottom: -150px;
+    width: 340px;
+    height: 500px;
+    transform: rotate(-10deg);
+}
+
+/* ドット装飾 */
+.contactSection__dots {
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    background-image: radial-gradient(rgba(23, 153, 196, 0.26) 1px, transparent 1px);
+    background-size: 10px 10px;
+    opacity: 0.55;
+}
+
+/* 左寄りドット */
+.contactSection__dots--1 {
+    top: 74px;
+    left: 16%;
+}
+
+/* 右下寄りドット */
+.contactSection__dots--2 {
+    right: 12%;
+    bottom: 90px;
+}
+
+/* 中型画面。右カラムを少し細くする */
+@media (max-width: 1100px) {
+    .contactSection__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+        gap: 40px;
+    }
+
+    .contactFormCard {
+        padding: 30px 24px 24px;
+    }
+
+    .contactFormCard__title {
+        font-size: 1.7rem;
+    }
+}
+
+/* タブレット幅。上下の縦積みに切り替える */
+@media (max-width: 900px) {
+    .contactSection {
+        padding: 96px 0 108px;
+    }
+
+    .contactSection__inner {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .contactSection__info {
+        max-width: 620px;
+    }
+
+    .contactSection__title {
+        max-width: 11em;
+        font-size: 2.7rem;
+        line-height: 1.4;
+    }
+
+    .contactFormCard {
+        max-width: 520px;
+    }
+}
+
+/* スマホ幅。余白と文字サイズを調整 */
+@media (max-width: 640px) {
+    .contactSection {
+        padding: 84px 0 96px;
+    }
+
+    .contactSection__title {
+        margin-top: 24px;
+        max-width: 100%;
+        font-size: 2.15rem;
+        line-height: 1.44;
+    }
+
+    .contactSection__lead {
+        margin-top: 18px;
+        font-size: 0.96rem;
+        line-height: 1.88;
+    }
+
+    .contactSection__notes {
+        margin-top: 22px;
+        padding: 16px 0;
+    }
+
+    .contactTopics {
+        margin-top: 34px;
+    }
+
+    .contactFormCard {
+        max-width: 100%;
+        padding: 24px 18px 20px;
+        border-radius: 16px;
+    }
+
+    .contactFormCard__title {
+        margin-bottom: 18px;
+        font-size: 1.55rem;
+    }
+
+    .contactForm {
+        gap: 14px;
+    }
+
+    .contactForm__input,
+    .contactForm__textarea {
+        padding: 11px 12px;
+        font-size: 0.94rem;
+    }
+
+    .contactForm__submit {
+        min-height: 48px;
+        font-size: 0.94rem;
+    }
+
+    .contactSection__arc--1 {
+        top: -120px;
+        left: -170px;
+        width: 300px;
+        height: 460px;
+    }
+
+    .contactSection__arc--2 {
+        right: -150px;
+        bottom: -120px;
+        width: 260px;
+        height: 380px;
+    }
+
+    .contactSection__dots--1 {
+        top: 68px;
+        left: 58%;
+    }
+
+    .contactSection__dots--2 {
+        right: 8%;
+        bottom: 56px;
+    }
+}
+
+/* 小さめスマホ。見出しを少しだけ縮める */
+@media (max-width: 480px) {
+    .contactSection__title {
+        font-size: 1.95rem;
+        line-height: 1.45;
+    }
+}

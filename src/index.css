@@ -1,0 +1,139 @@
+:root {
+  /* サイト全体で使う最大横幅 */
+  --site-max-width: 1080px;
+
+  /* 画面端の余白とヘッダー高さの共通設定 */
+  --site-gutter: clamp(20px, 4vw, 36px);
+  --header-height: 72px;
+
+  /* 共通カラー定義 */
+  --color-bg-dark: #0f172a;
+  --color-bg-dark-deep: #111a31;
+  --color-bg-light: #f8fafc;
+
+  --color-text-dark: #0f172a;
+  --color-text-light: #e5e7eb;
+  --color-text-white: #ffffff;
+  --color-text-muted: #64748b;
+  --color-text-muted-light: rgba(229, 231, 235, 0.82);
+
+  --color-border-light: #e5e7eb;
+  --color-accent: #0080ff;
+  --color-accent-soft: #1799c4;
+  --color-error: #ef4444;
+
+  /* カードやUIの影 */
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  /* 共通角丸 */
+  --radius-card: 16px;
+  --radius-input: 8px;
+
+  /* ホバーや切り替え時の共通アニメーション速度 */
+  --transition-base: 0.28s ease;
+
+  /* 文字表示をなめらかにする基本設定 */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  /* ページ内リンク移動をなめらかにする */
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  /* 横スクロールが出ないようにする */
+  overflow-x: hidden;
+  /* サイト全体の背景色と文字色 */
+  background: var(--color-bg-light);
+  color: var(--color-text-dark);
+  /* サイト全体で使う基本フォント */
+  font-family:
+    "Noto Sans JP",
+    "Hiragino Sans",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  line-height: 1.6;
+}
+
+#root {
+  /* Reactアプリ全体を画面いっぱいに広げる */
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  /* padding や border を含めてサイズ計算する共通設定 */
+  box-sizing: border-box;
+}
+
+img,
+svg,
+canvas,
+video {
+  /* 画像やメディア要素の余計な隙間を防ぐ */
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  /* リンク色を親要素に合わせる */
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  /* フォーム系の文字設定を親に揃える */
+  font: inherit;
+}
+
+button {
+  /* ボタンにポインター表示を付ける */
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure {
+  /* 初期余白をリセットしてデザインを揃えやすくする */
+  margin: 0;
+}
+
+ul,
+ol {
+  /* リストの初期余白と黒丸を消す */
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    /* スマホ幅では左右余白とヘッダー高さを少し詰める */
+    --site-gutter: 16px;
+    --header-height: 64px;
+  }
+}

@@ -1,0 +1,295 @@
+/* 全体で使う共通変数。横幅、余白、色、アニメーション速度などをここで管理する */
+:root {
+    --site-max-width: 1120px;
+    --site-gutter: clamp(20px, 4vw, 36px);
+
+    --header-height: 72px;
+
+    --color-bg-dark: #0f172a;
+    --color-bg-light: #f8fafc;
+    --color-text-light: #e5e7eb;
+    --color-text-white: #ffffff;
+    --color-text-muted-light: rgba(229, 231, 235, 0.82);
+
+    --color-accent: #0080ff;
+    --color-accent-soft: #1799c4;
+
+    --transition-base: 0.28s ease;
+    --blur-header: blur(16px);
+}
+
+/* ページ内リンクのスクロールをなめらかにする */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ヘッダー本体。常に上部固定で表示する */
+.siteHeader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 1000;
+    background: transparent;
+    transition:
+        background-color var(--transition-base),
+        backdrop-filter var(--transition-base),
+        -webkit-backdrop-filter var(--transition-base);
+}
+
+/* ヘッダー下の2pxライン */
+.siteHeader::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+}
+
+/* スクロール後は背景を濃紺半透明にして読みやすくする */
+.siteHeader.is-scrolled {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: var(--blur-header);
+    -webkit-backdrop-filter: var(--blur-header);
+}
+
+/* ヘッダー内側のレイアウト。左ロゴ、中央余白、右ナビ/ボタン */
+.siteHeader__inner {
+    width: min(calc(100% - (var(--site-gutter) * 2)), var(--site-max-width));
+    height: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: clamp(20px, 4vw, 48px);
+}
+
+/* ロゴ */
+.siteHeader__logo {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 1.95rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: opacity var(--transition-base);
+}
+
+/* ロゴの軽いホバー */
+.siteHeader__logo:hover {
+    opacity: 0.88;
+}
+
+/* PCナビ */
+.siteHeader__nav {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* PCナビのリンク */
+.siteHeader__link {
+    color: var(--color-text-muted-light);
+    text-decoration: none;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    transition: color var(--transition-base), opacity var(--transition-base);
+}
+
+/* リンクホバー時は白くして視認性を上げる */
+.siteHeader__link:hover {
+    color: var(--color-text-white);
+}
+
+/* 区切り線代わりのスラッシュ */
+.siteHeader__divider {
+    display: inline-block;
+    color: rgba(229, 231, 235, 0.48);
+    font-size: 1.18rem;
+    line-height: 1;
+    transform: scaleY(1.35);
+    transform-origin: center;
+    user-select: none;
+}
+
+/* モバイル用ハンバーガーボタン。PCでは非表示 */
+.siteHeader__menuButton {
+    display: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(229, 231, 235, 0.24);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base);
+}
+
+/* ボタンホバー */
+.siteHeader__menuButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(229, 231, 235, 0.38);
+}
+
+/* ハンバーガー3本線の基本形 */
+.siteHeader__menuIcon,
+.siteHeader__menuIcon::before,
+.siteHeader__menuIcon::after {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--color-text-light);
+    transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+/* 中央線 */
+.siteHeader__menuIcon {
+    position: relative;
+}
+
+/* 上の線 */
+.siteHeader__menuIcon::before {
+    position: absolute;
+    top: -5px;
+    left: 0;
+}
+
+/* 下の線 */
+.siteHeader__menuIcon::after {
+    position: absolute;
+    top: 5px;
+    left: 0;
+}
+
+/* メニューを開いたときは中央線を消す */
+.siteHeader__menuButton.is-open .siteHeader__menuIcon {
+    background: transparent;
+}
+
+/* 上線を回転させて × の片方にする */
+.siteHeader__menuButton.is-open .siteHeader__menuIcon::before {
+    transform: translateY(5px) rotate(45deg);
+}
+
+/* 下線を回転させて × の片方にする */
+.siteHeader__menuButton.is-open .siteHeader__menuIcon::after {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+/* モバイルメニュー全体。画面全体を覆うが背景は透明のまま */
+.mobileMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity var(--transition-base),
+        visibility var(--transition-base);
+}
+
+/* 開いたときだけ表示可能にする */
+.mobileMenu.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 右上に出す細いメニューパネル */
+.mobileMenu__inner {
+    position: absolute;
+    top: calc(var(--header-height) + 8px);
+    right: var(--site-gutter);
+    width: 124px;
+    padding: 10px 0 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+    pointer-events: auto;
+}
+
+/* 閉じる記号 */
+.mobileMenu__close {
+    margin: 0 auto 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-white);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+/* モバイルナビ本体 */
+.mobileMenu__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* モバイル用各リンク */
+.mobileMenu__link {
+    display: block;
+    padding: 14px 16px;
+    color: var(--color-text-white);
+    text-decoration: none;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+        background-color var(--transition-base),
+        opacity var(--transition-base);
+}
+
+/* リンクホバー時はうっすら背景を付ける */
+.mobileMenu__link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 1;
+}
+
+/* 768px以下ではPCナビを消し、ハンバーガーに切り替える */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 64px;
+        --site-gutter: 16px;
+    }
+
+    .siteHeader__inner {
+        grid-template-columns: auto 1fr auto;
+        column-gap: 12px;
+    }
+
+    .siteHeader__logo {
+        font-size: 1.12rem;
+        letter-spacing: 0.06em;
+    }
+
+    .siteHeader__nav {
+        display: none;
+    }
+
+    .siteHeader__menuButton {
+        display: inline-flex;
+        justify-self: end;
+    }
+}
